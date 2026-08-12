@@ -1,10 +1,13 @@
 package com.jeyers.sstkit;
 
+import com.jeyers.sstkit._listener.ChatListener;
+import com.jeyers.sstkit._listener.CombatListener;
+import com.jeyers.sstkit._listener.JoinListener;
+import com.jeyers.sstkit.admin.InvincibleCommand;
+import com.jeyers.sstkit.economy.BalanceManager;
+import com.jeyers.sstkit.economy.PersonalBalanceScoreboard;
 import org.bukkit.Bukkit;
-import org.bukkit.command.CommandExecutor;
-import org.bukkit.command.ConsoleCommandSender;
-import org.bukkit.command.PluginCommand;
-import org.bukkit.command.TabCompleter;
+import org.bukkit.command.*;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -25,46 +28,10 @@ public final class SupToolkit extends JavaPlugin implements Listener {
     static String CURRENT_VERSION_PREFIX = "v"; // Prefix to add beofre the modrinth current version_number
     static String CURRENT_VERSION_NUMBER; // IS SET DURING onEnable()
     final static String MODRINTH_PROJECT_ID = "FfmaCyRL";
-    static String serverNameScoreboard;
-    static boolean scoreboardEnabled;
+    public static String serverNameScoreboard;
+    public static boolean scoreboardEnabled;
 
-    public final static List<String> commandList = new ArrayList<>(Arrays.asList(
-            "sstkitcommands",
-            "sstkitreload / sstkit / reloadsstkit",
-            "readptransform / playertransform",
-            "broadcastmsg",
-            "kickuntilrestart",
-            "kickuntilrestartclear",
-            "fly",
-            "giveperm",
-            "ghost",
-            "warpcreate",
-            "warpremove",
-            "warp",
-            "memoryusage / mem",
-            "cpuusage / cpu",
-            "heal",
-            "list",
-            "invsee",
-            "endersee",
-            "invincible",
-            "vpncheck",
-            "tempban",
-            "tempbanlist",
-            "untempban / pardontempban",
-            "vote",
-            "tpa",
-            "tpacancel",
-            "tpyes",
-            "tpno",
-            "sethome",
-            "home",
-            "balance",
-            "addmoney",
-            "pay",
-            "sell",
-            "trade"
-    ));
+    public static List<String> commandList;
 
     private File balancesFile;
     private FileConfiguration balancesConfig;
@@ -116,11 +83,11 @@ public final class SupToolkit extends JavaPlugin implements Listener {
     }
 
 
-    static long COMBAT_TIME_TPA;
-    static long COMBAT_TIME_HOME;
-    static long COMBAT_TIME_WARP;
-    static int USE_DIAMETER_TPA;
-    static int USE_DIAMETER_HOME;
+    public static long COMBAT_TIME_TPA;
+    public static long COMBAT_TIME_HOME;
+    public static long COMBAT_TIME_WARP;
+    public static int USE_DIAMETER_TPA;
+    public static int USE_DIAMETER_HOME;
 
     private void registerCommand(String name, CommandExecutor executor, TabCompleter tabCompleter) {
         PluginCommand command = getCommand(name);
@@ -168,6 +135,10 @@ public final class SupToolkit extends JavaPlugin implements Listener {
          */
         CommandRegistry registry = new CommandRegistry(this);
         Commands.registerAll(this, registry);
+
+        commandList = Commands.getRegisteredCommands();
+
+
 
         ConsoleCommandSender console = Bukkit.getConsoleSender();
         List<String> commands = getConfig().getStringList("disabledFeatures.commands");

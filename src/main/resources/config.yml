@@ -31,9 +31,9 @@ home:
 supporter-chat:
   format: '<{playerName}> &a'
   players:
-#    - 8e29f598-ac83-3b40-87d8-78562725aa3b TeamJEM
-    - playerUUID # player 1
-    - playerUUID # player 2
+#    - 8e29f598-ac83-3b40-87d8-78562725aa3b
+#    - playerUUID # player 1
+#    - playerUUID # player 2
 
 disabledFeatures:
   commands:
